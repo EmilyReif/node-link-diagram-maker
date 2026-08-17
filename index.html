@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Node-Link Tree Diagrams</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header compact-toolbar">
+    <div class="toolbar-brand">
+      <h1>Node-Link Trees</h1>
+    </div>
+
+    <div class="toolbar-controls">
+      <!-- Layers -->
+      <div class="control-item">
+        <label for="slider-layers">Layers</label>
+        <input type="range" id="slider-layers" min="1" max="5" step="1" value="5" />
+        <span class="control-val" id="val-layers">5</span>
+      </div>
+
+      <!-- Branches -->
+      <div class="control-item">
+        <label for="slider-branches">Branches</label>
+        <input type="range" id="slider-branches" min="1" max="5" step="1" value="2" disabled />
+        <span class="control-val" id="val-branches">2</span>
+        <label class="checkbox-pill" title="Randomize branches per node (1–5)">
+          <input type="checkbox" id="check-variable-branches" checked />
+          <span>Variable</span>
+        </label>
+      </div>
+
+      <div class="toolbar-sep"></div>
+
+      <!-- Highlight style (color + thickness) -->
+      <div class="control-item">
+        <label for="slider-ribbon-width">Highlight</label>
+        <input type="color" id="picker-highlight" class="color-picker" value="#cbd5e1" title="Highlight color" />
+        <input type="range" id="slider-ribbon-width" min="2" max="16" step="0.5" value="8.5" style="width: 58px;" />
+        <span class="control-val" id="val-ribbon-width">8.5px</span>
+      </div>
+
+      <!-- Lines & Nodes style (color + size) -->
+      <div class="control-item">
+        <label for="slider-node-radius">Lines</label>
+        <input type="color" id="picker-line" class="color-picker" value="#8f959e" title="Line and border color" />
+        <input type="range" id="slider-node-radius" min="2" max="14" step="0.5" value="5.5" style="width: 58px;" />
+        <span class="control-val" id="val-node-radius">5.5px</span>
+      </div>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-secondary btn-compact" id="btn-copy-url" title="Copy shareable URL with exact parameters">
+        Copy Link
+      </button>
+      <button type="button" class="btn btn-secondary btn-compact" id="btn-resample">
+        Resample
+      </button>
+      <button type="button" class="btn btn-primary btn-compact" id="btn-download-all">
+        Download All SVGs
+      </button>
+    </div>
+  </header>
+
+  <main class="multiples-container">
+    <div class="multiples-grid">
+      <!-- Card 1: Everything -->
+      <article class="diagram-card" id="card-everything">
+        <div class="card-header">
+          <h2>Everything</h2>
+          <div class="card-actions">
+            <button type="button" class="btn btn-sm btn-download" data-diagram="everything">
+              Download SVG
+            </button>
+          </div>
+        </div>
+        <div class="svg-canvas-wrapper" id="wrapper-everything">
+          <svg id="svg-everything" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </article>
+
+      <!-- Card 2: Only the First Node -->
+      <article class="diagram-card" id="card-first-node">
+        <div class="card-header">
+          <h2>Only the First Node</h2>
+          <div class="card-actions">
+            <button type="button" class="btn btn-sm btn-download" data-diagram="first-node">
+              Download SVG
+            </button>
+          </div>
+        </div>
+        <div class="svg-canvas-wrapper" id="wrapper-first-node">
+          <svg id="svg-first-node" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </article>
+
+      <!-- Card 3: Sample of Paths Through the Tree -->
+      <article class="diagram-card" id="card-sample-paths">
+        <div class="card-header">
+          <h2>A Sample of Paths</h2>
+          <div class="card-actions">
+            <label class="inline-slider-label">
+              <span>Paths: <strong id="val-sample-count">2</strong></span>
+              <input type="range" id="slider-sample-count" min="1" max="10" step="1" value="2" />
+            </label>
+            <button type="button" class="btn btn-sm btn-subtle" id="btn-card-resample" title="Sample new paths">
+              Resample
+            </button>
+            <button type="button" class="btn btn-sm btn-download" data-diagram="sample-paths">
+              Download SVG
+            </button>
+          </div>
+        </div>
+        <div class="svg-canvas-wrapper" id="wrapper-sample-paths">
+          <svg id="svg-sample-paths" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </article>
+
+      <!-- Card 4: Up to the Current Step -->
+      <article class="diagram-card" id="card-current-step">
+        <div class="card-header">
+          <h2>Up to the Current Step</h2>
+          <div class="card-actions">
+            <div class="inline-slider-label">
+              <button type="button" class="btn-icon" id="btn-prev-step" title="Previous step">◄</button>
+              <input type="range" id="slider-step" min="1" max="50" step="1" value="12" style="width: 54px;" />
+              <button type="button" class="btn-icon" id="btn-next-step" title="Next step">►</button>
+              <strong id="val-step">4/7</strong>
+              <div class="mode-toggle">
+                <label class="radio-mini"><input type="radio" name="traversal" value="bfs" checked />BFS</label>
+                <label class="radio-mini"><input type="radio" name="traversal" value="dfs" />DFS</label>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-download" data-diagram="current-step">
+              Download SVG
+            </button>
+          </div>
+        </div>
+        <div class="svg-canvas-wrapper" id="wrapper-current-step">
+          <svg id="svg-current-step" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script src="graph.js"></script>
+  <script src="svg.js"></script>
+  <script src="renderers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
