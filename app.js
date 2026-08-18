@@ -131,7 +131,7 @@ function updateGraphState(resample = false) {
 }
 
 /**
- * Renders all four small-multiple SVGs
+ * Renders all five small-multiple SVGs
  */
 function renderAllMultiples() {
   const currentStep = sliderStep ? parseInt(sliderStep.value, 10) : 1;
@@ -142,6 +142,7 @@ function renderAllMultiples() {
   renderDiagramFirstNode('svg-first-node', treeData, hl, lc);
   renderDiagramSamplePaths('svg-sample-paths', treeData, hl, lc);
   renderDiagramUpToStep('svg-current-step', treeData, hl, lc, currentStep);
+  renderDiagramDecisionPoints('svg-decision-points', treeData, hl, lc);
 }
 
 /**
@@ -342,7 +343,8 @@ document.querySelectorAll('.btn-download').forEach(button => {
       'everything': 'svg-everything',
       'first-node': 'svg-first-node',
       'sample-paths': 'svg-sample-paths',
-      'current-step': 'svg-current-step'
+      'current-step': 'svg-current-step',
+      'decision-points': 'svg-decision-points'
     };
     downloadSvgDiagram(svgIdMap[key], key);
   });
@@ -354,6 +356,7 @@ if (btnDownloadAll) {
     setTimeout(() => downloadSvgDiagram('svg-first-node', 'first-node'), 150);
     setTimeout(() => downloadSvgDiagram('svg-sample-paths', 'sample-paths'), 300);
     setTimeout(() => downloadSvgDiagram('svg-current-step', 'current-step'), 450);
+    setTimeout(() => downloadSvgDiagram('svg-decision-points', 'decision-points'), 600);
   });
 }
 

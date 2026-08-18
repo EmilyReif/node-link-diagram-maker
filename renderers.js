@@ -1,10 +1,11 @@
 /**
  * renderers.js
- * Specialized SVG drawing engines for each of the four small multiples:
+ * Specialized SVG drawing engines for each of the five small multiples:
  * 1. Everything (All ribbons + selected nodes)
  * 2. Only the First Node (Root node highlighted in darker fill)
  * 3. A Sample of Paths (Sampled root-to-leaf paths highlighted)
  * 4. Up to the Current Step (Direct path from root to current step tip)
+ * 5. Only Decision Points (All nodes highlighted, no edges)
  */
 
 const COLOR_NODE_FILL_UNSELECTED = '#FFFFFF';
@@ -201,3 +202,26 @@ function renderDiagramUpToStep(svgId, treeData, highlightColor, lineColor, stepC
   svg.appendChild(lineGroup);
   svg.appendChild(nodeGroup);
 }
+
+/**
+ * Diagram 5: Only Decision Points
+ * - All nodes same uniform radius + thin border
+ * - All nodes get highlight fill (#cbd5e1 / highlightColor)
+ * - Edges are completely hidden (no lines or ribbons drawn)
+ */
+function renderDiagramDecisionPoints(svgId, treeData, highlightColor, lineColor) {
+  const svg = prepareSvgCanvas(svgId);
+  if (!svg) return;
+  const { nodes, nodeRadius } = treeData;
+
+  const nodeGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+  nodes.forEach(node => {
+    nodeGroup.appendChild(
+      createSvgCircle(node.x, node.y, nodeRadius, highlightColor, lineColor, 1.0)
+    );
+  });
+
+  svg.appendChild(nodeGroup);
+}
+

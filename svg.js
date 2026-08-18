@@ -47,7 +47,7 @@ function createSvgCircle(x, y, r, fillColor, strokeColor, strokeWidth = 1.0, opa
 function prepareSvgCanvas(svgId) {
   const svg = document.getElementById(svgId);
   if (!svg) return null;
-  svg.innerHTML = '';
+  svg.replaceChildren();
 
   const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
   bg.setAttribute('width', CANVAS_WIDTH);
@@ -77,7 +77,8 @@ function downloadSvgDiagram(svgElementId, diagramKey) {
     'everything': 'everything.svg',
     'first-node': 'first-node.svg',
     'sample-paths': 'sample-paths.svg',
-    'current-step': 'current-step.svg'
+    'current-step': 'current-step.svg',
+    'decision-points': 'decision-points.svg'
   };
   const filename = filenameMap[diagramKey] || `${diagramKey}.svg`;
 
